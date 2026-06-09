@@ -13,23 +13,24 @@ public class ProjectLinkedList<T> {
         }
     }
     private Node<T> head;
+    private Node<T> tail;
     private int size;
 
     public ProjectLinkedList() {
         this.head = null;
+        this.tail = null;
         this.size = 0;
     }
     // Adding to the list
     public void add(T data) {
+        // Optimization: added tail pointer to reduce time complexity from O(n) to O(1)
         Node<T> newNode = new Node<>(data);
         if (head == null) {
             head = newNode;
+            tail = newNode;
         } else {
-            Node<T> current = head;
-            while (current.next != null) {
-                current = current.next;
-            }
-            current.next = newNode;
+            tail.next = newNode;
+            tail = newNode;
         }
         size++;
     }
@@ -39,6 +40,9 @@ public class ProjectLinkedList<T> {
         Node<T> newNode = new Node<>(data);
         newNode.next = head;
         head = newNode;
+        if (tail == null) {
+            tail = newNode;
+        }
         size++;
     }
 
@@ -47,6 +51,9 @@ public class ProjectLinkedList<T> {
         if (head == null) return null;
         T data = head.data;
         head = head.next;
+        if (head == null) {
+            tail = null;
+        }
         size--;
         return data;
     }
@@ -57,6 +64,9 @@ public class ProjectLinkedList<T> {
 
         if (head.data.equals(data)) {
             head = head.next;
+            if (head == null) {
+                tail = null;
+            }
             size--;
             return true;
         }
@@ -67,6 +77,9 @@ public class ProjectLinkedList<T> {
         }
 
         if (current.next != null) {
+            if (current.next == tail) {
+                tail = current;
+            }
             current.next = current.next.next;
             size--;
             return true;
